@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Super Admin Dashboard{% endblock %}
+{% block content %}
+<h2 class="section-title">&#128171; Super Admin Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_users }}</h3>
+        <p>Total Users</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_videos }}</h3>
+        <p>Total Videos</p>
+    </div>
+    <div class="stat-card">
+        <h3>&#127801; {{ total_roses }}</h3>
+        <p>Roses in Circulation</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ pending_withdrawals }}</h3>
+        <p>Pending Withdrawals</p>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 1.5rem;">
+    <h3 class="card-title">Quick Links</h3>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="{% url 'role_management' %}" class="btn btn-cyan">Role Management</a>
+        <a href="{% url 'rose_management' %}" class="btn btn-magenta">Rose Management</a>
+        <a href="{% url 'contact_settings' %}" class="btn btn-green">Contact Settings</a>
+        <a href="{% url 'topup_settings' %}" class="btn btn-cyan">Top-Up Packages</a>
+        <a href="{% url 'send_message' %}" class="btn btn-magenta">Send Message</a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="card scroll-card">
+        <h3 class="card-title">All Users</h3>
+        <table class="cyber-table">
+            <thead>
+                <tr><th>User</th><th>Role</th><th>Roses</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.role }}</td>
+                    <td>&#127801; {{ u.rose_balance }}</td>
+                    <td>{% if u.is_blocked %}<span style="color: var(--neon-magenta);">Blocked</span>{% else %}<span style="color: var(--neon-green);">Active</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card scroll-card">
+        <h3 class="card-title">All Videos</h3>
+        <table class="cyber-table">
+            <thead>
+                <tr><th>Title</th><th>Owner</th><th>Views</th><th>Category</th></tr>
+            </thead>
+            <tbody>
+                {% for v in videos %}
+                <tr>
+                    <td><a href="{% url 'video_detail' v.id %}" style="color: var(--neon-cyan);">{{ v.title|truncatechars:25 }}</a></td>
+                    <td>{{ v.owner.username }}</td>
+                    <td>{{ v.views }}</td>
+                    <td>{{ v.get_category_display }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h3 class="card-title">Pending Withdrawals</h3>
+    {% if withdrawals %}
+        <table class="cyber-table">
+            <thead>
+                <tr><th>User</th><th>Amount</th><th>Bank</th><th>Account</th><th>Date</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for w in withdrawals %}
+                <tr>
+                    <td>{{ w.user.username }}</td>
+                    <td>&#127801; {{ w.amount }}</td>
+                    <td>{{ w.bank_name }}</td>
+                    <td>{{ w.account_number }}</td>
+                    <td>{{ w.created_at|date:"M d" }}</td>
+                    <td>
+                        <form method="post" action="{% url 'approve_withdrawal' w.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" name="action" value="approve" class="btn btn-green btn-small">Approve</button>
+                            <button type="submit" name="action" value="reject" class="btn btn-magenta btn-small">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: #888;">No pending withdrawals.</p>
+    {% endif %}
+</div>
+{% endblock %}

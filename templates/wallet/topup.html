@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Top Up Roses{% endblock %}
+{% block content %}
+<h2 class="section-title">&#127801; Top Up Roses</h2>
+
+<div class="card" style="text-align: center;">
+    <h3 style="color: var(--neon-cyan);">Current Balance</h3>
+    <div class="rose-badge" style="font-size: 1.5rem; margin: 1rem auto; display: inline-flex;">
+        <span>&#127801;</span> {{ request.user.rose_balance }}
+    </div>
+</div>
+
+<h3 style="color: var(--neon-cyan); margin-top: 2rem;">Choose a Package</h3>
+{% if packages %}
+    <div class="package-grid">
+        {% for pkg in packages %}
+            <div class="package-card">
+                <h3>&#127801; {{ pkg.rose_amount }}</h3>
+                <p>{{ pkg.package_name }}</p>
+                <p style="color: var(--neon-green); font-weight: bold;">{{ pkg.price }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="package-grid">
+        <div class="package-card">
+            <h3>&#127801; 10</h3>
+            <p>Starter Pack</p>
+        </div>
+        <div class="package-card">
+            <h3>&#127801; 20</h3>
+            <p>Bronze Pack</p>
+        </div>
+        <div class="package-card">
+            <h3>&#127801; 50</h3>
+            <p>Silver Pack</p>
+        </div>
+        <div class="package-card">
+            <h3>&#127801; 100</h3>
+            <p>Gold Pack</p>
+        </div>
+    </div>
+{% endif %}
+
+<div class="contact-info">
+    <h4>&#128222; Contact Super Admin to Complete Payment</h4>
+    <p style="color: #888; margin-bottom: 1rem;">Roses will be credited within 2 hours after payment confirmation.</p>
+    {% if contact %}
+        {% if contact.whatsapp %}
+            <div class="contact-item">
+                <span>&#128242;</span> WhatsApp: {{ contact.whatsapp }}
+            </div>
+        {% endif %}
+        {% if contact.telegram %}
+            <div class="contact-item">
+                <span>&#128172;</span> Telegram: {{ contact.telegram }}
+            </div>
+        {% endif %}
+        {% if contact.email %}
+            <div class="contact-item">
+                <span>&#128231;</span> Email: {{ contact.email }}
+            </div>
+        {% endif %}
+    {% else %}
+        <p style="color: #888;">Contact information not set up yet. Please check back later.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Rose Management{% endblock %}
+{% block content %}
+<h2 class="section-title">&#127801; Rose Management</h2>
+
+<div class="card scroll-card">
+    <h3 class="card-title">User Balances</h3>
+    <table class="cyber-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Balance</th>
+                <th>Add</th>
+                <th>Deduct</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>&#127801; {{ u.rose_balance }}</td>
+                <td>
+                    <form method="post" action="{% url 'add_roses' u.id %}" class="gift-form">
+                        {% csrf_token %}
+                        <input type="number" name="amount" class="cyber-input" min="1" placeholder="Amount" required style="width: 60px; margin-bottom: 0; padding: 0.3rem;">
+                        <button type="submit" class="btn btn-green btn-small">+</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="{% url 'deduct_roses' u.id %}" class="gift-form">
+                        {% csrf_token %}
+                        <input type="number" name="amount" class="cyber-input" min="1" placeholder="Amount" required style="width: 60px; margin-bottom: 0; padding: 0.3rem;">
+                        <button type="submit" class="btn btn-magenta btn-small">-</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h3 class="card-title">Recent Transactions</h3>
+    <table class="cyber-table">
+        <thead>
+            <tr><th>Type</th><th>Sender</th><th>Receiver</th><th>Amount</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ tx.transaction_type }}</td>
+                <td>{{ tx.sender.username|default:"-" }}</td>
+                <td>{{ tx.receiver.username|default:"-" }}</td>
+                <td>&#127801; {{ tx.amount }}</td>
+                <td>{{ tx.date|date:"M d, H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="{% url 'dashboard' %}" class="btn btn-cyan">Back to Dashboard</a>
+</div>
+{% endblock %}

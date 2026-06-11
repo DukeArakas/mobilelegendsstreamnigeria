@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h2 class="section-title">&#128101; User Management</h2>
+
+<div class="card">
+    <table class="cyber-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Roses</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.role }}</td>
+                <td>&#127801; {{ u.rose_balance }}</td>
+                <td>{{ u.date_joined|date:"M d, Y" }}</td>
+                <td>{% if u.is_blocked %}<span style="color: var(--neon-magenta);">Blocked</span>{% else %}<span style="color: var(--neon-green);">Active</span>{% endif %}</td>
+                <td>
+                    <a href="{% url 'edit_user' u.id %}" class="btn btn-cyan btn-small">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="{% url 'dashboard' %}" class="btn btn-cyan">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2 class="section-title">&#128208; Admin Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_users }}</h3>
+        <p>Users</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_videos }}</h3>
+        <p>Videos</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_messages }}</h3>
+        <p>Messages</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ pending_withdrawals }}</h3>
+        <p>Pending Withdrawals</p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="card scroll-card">
+        <h3 class="card-title">Users <a href="{% url 'manage_users' %}" class="btn btn-small btn-cyan" style="float: right;">Manage</a></h3>
+        <table class="cyber-table">
+            <thead>
+                <tr><th>User</th><th>Role</th><th>Joined</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.role }}</td>
+                    <td>{{ u.date_joined|date:"M d" }}</td>
+                    <td>{% if u.is_blocked %}<span style="color: var(--neon-magenta);">Blocked</span>{% else %}<span style="color: var(--neon-green);">Active</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card scroll-card">
+        <h3 class="card-title">Videos <a href="{% url 'manage_videos' %}" class="btn btn-small btn-cyan" style="float: right;">Manage</a></h3>
+        <table class="cyber-table">
+            <thead>
+                <tr><th>Title</th><th>Owner</th><th>Views</th></tr>
+            </thead>
+            <tbody>
+                {% for v in videos %}
+                <tr>
+                    <td><a href="{% url 'video_detail' v.id %}" style="color: var(--neon-cyan);">{{ v.title|truncatechars:25 }}</a></td>
+                    <td>{{ v.owner.username }}</td>
+                    <td>{{ v.views }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h3 class="card-title">Pending Withdrawals</h3>
+    {% if withdrawals %}
+        <table class="cyber-table">
+            <thead>
+                <tr><th>User</th><th>Amount</th><th>Bank</th><th>Date</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for w in withdrawals %}
+                <tr>
+                    <td>{{ w.user.username }}</td>
+                    <td>&#127801; {{ w.amount }}</td>
+                    <td>{{ w.bank_name }}</td>
+                    <td>{{ w.created_at|date:"M d" }}</td>
+                    <td>
+                        <form method="post" action="{% url 'approve_withdrawal' w.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" name="action" value="approve" class="btn btn-green btn-small">Approve</button>
+                            <button type="submit" name="action" value="reject" class="btn btn-magenta btn-small">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: #888;">No pending withdrawals.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top: 1.5rem;">
+    <a href="{% url 'send_message' %}" class="btn btn-cyan">&#9993; Send Message</a>
+</div>
+{% endblock %}

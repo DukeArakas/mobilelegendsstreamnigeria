@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Manage Videos{% endblock %}
+{% block content %}
+<h2 class="section-title">&#127909; Video Management</h2>
+
+<div class="card">
+    <table class="cyber-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Owner</th>
+                <th>Category</th>
+                <th>Views</th>
+                <th>Likes</th>
+                <th>Posted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in videos %}
+            <tr>
+                <td><a href="{% url 'video_detail' v.id %}" style="color: var(--neon-cyan);">{{ v.title|truncatechars:30 }}</a></td>
+                <td>{{ v.owner.username }}</td>
+                <td>{{ v.get_category_display }}</td>
+                <td>{{ v.views }}</td>
+                <td>{{ v.like_count }}</td>
+                <td>{{ v.created_at|date:"M d" }}</td>
+                <td>
+                    <a href="{% url 'delete_video' v.id %}" class="btn btn-magenta btn-small">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="{% url 'dashboard' %}" class="btn btn-cyan">Back to Dashboard</a>
+</div>
+{% endblock %}

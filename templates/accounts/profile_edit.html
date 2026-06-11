@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="card">
+        <h2 class="card-title">Edit Profile</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label class="form-label">Username</label>
+            {{ form.username }}
+            
+            <label class="form-label">Bio</label>
+            {{ form.bio }}
+            
+            <label class="form-label">Profile Picture</label>
+            <input type="file" name="profile_picture" class="cyber-input" accept="image/*">
+            
+            <button type="submit" name="save_profile" class="btn btn-cyan">Save Changes</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Change Password</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label class="form-label">Current Password</label>
+            {{ pw_form.old_password }}
+            
+            <label class="form-label">New Password</label>
+            {{ pw_form.new_password1 }}
+            
+            <label class="form-label">Confirm New Password</label>
+            {{ pw_form.new_password2 }}
+            
+            <button type="submit" name="change_password" class="btn btn-magenta">Change Password</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

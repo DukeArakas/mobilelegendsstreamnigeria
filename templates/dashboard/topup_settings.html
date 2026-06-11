@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Top-Up Packages{% endblock %}
+{% block content %}
+<h2 class="section-title">&#128176; Top-Up Packages</h2>
+
+<div class="card" style="max-width: 500px; margin: 0 auto 1.5rem;">
+    <h3 class="card-title">Add New Package</h3>
+    <form method="post">
+        {% csrf_token %}
+        <label class="form-label">Package Name</label>
+        <input type="text" name="package_name" class="cyber-input" required placeholder="e.g., Starter Pack">
+        
+        <label class="form-label">Rose Amount</label>
+        <input type="number" name="rose_amount" class="cyber-input" required min="1" placeholder="e.g., 10">
+        
+        <label class="form-label">Price</label>
+        <input type="text" name="price" class="cyber-input" required placeholder="e.g., $1.99">
+        
+        <button type="submit" class="btn btn-cyan">Add Package</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3 class="card-title">Existing Packages</h3>
+    {% if packages %}
+        <table class="cyber-table">
+            <thead>
+                <tr><th>Name</th><th>Roses</th><th>Price</th><th>Active</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for pkg in packages %}
+                <tr>
+                    <td>{{ pkg.package_name }}</td>
+                    <td>&#127801; {{ pkg.rose_amount }}</td>
+                    <td>{{ pkg.price }}</td>
+                    <td>{% if pkg.is_active %}<span style="color: var(--neon-green);">Yes</span>{% else %}<span style="color: var(--neon-magenta);">No</span>{% endif %}</td>
+                    <td>
+                        <a href="{% url 'delete_package' pkg.id %}" class="btn btn-magenta btn-small">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: #888;">No packages yet.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="{% url 'dashboard' %}" class="btn btn-cyan">Back to Dashboard</a>
+</div>
+{% endblock %}

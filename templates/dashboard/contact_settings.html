@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Contact Settings{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 class="card-title">&#9881; Contact &amp; Platform Settings</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label class="form-label">WhatsApp</label>
+        <input type="text" name="whatsapp" class="cyber-input" value="{{ contact.whatsapp|default:'' }}" placeholder="WhatsApp number">
+        
+        <label class="form-label">Telegram</label>
+        <input type="text" name="telegram" class="cyber-input" value="{{ contact.telegram|default:'' }}" placeholder="Telegram handle">
+        
+        <label class="form-label">Contact Email</label>
+        <input type="email" name="email" class="cyber-input" value="{{ contact.email|default:'' }}" placeholder="support@mlstream.com">
+        
+        <label class="form-label">Minimum Withdrawal (Roses)</label>
+        <input type="number" name="min_withdrawal" class="cyber-input" value="{{ contact.min_withdrawal|default:100 }}" min="1">
+        
+        <button type="submit" class="btn btn-cyan">Save Settings</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-magenta">Cancel</a>
+    </form>
+</div>
+{% endblock %}

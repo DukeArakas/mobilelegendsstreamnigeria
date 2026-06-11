@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Edit User - {{ edit_user.username }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">Edit User: {{ edit_user.username }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="form-label">Username</label>
+        {{ form.username }}
+        
+        <label class="form-label">Email</label>
+        {{ form.email }}
+        
+        <label class="form-label">Bio</label>
+        {{ form.bio }}
+        
+        <label class="form-label">Profile Picture</label>
+        <input type="file" name="profile_picture" class="cyber-input" accept="image/*">
+        
+        <label class="form-label">Role</label>
+        <select name="role" class="cyber-input">
+            <option value="user" {% if edit_user.role == 'user' %}selected{% endif %}>User</option>
+            <option value="admin" {% if edit_user.role == 'admin' %}selected{% endif %}>Admin</option>
+            <option value="superadmin" {% if edit_user.role == 'superadmin' %}selected{% endif %}>Super Admin</option>
+        </select>
+        
+        <label style="display: flex; align-items: center; gap: 0.5rem; color: #ccc; margin-bottom: 1rem;">
+            <input type="checkbox" name="is_blocked" {% if edit_user.is_blocked %}checked{% endif %}> Blocked
+        </label>
+        
+        <button type="submit" class="btn btn-cyan">Save Changes</button>
+        <a href="{% url 'manage_users' %}" class="btn btn-magenta">Cancel</a>
+    </form>
+</div>
+{% endblock %}

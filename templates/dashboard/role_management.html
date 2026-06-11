@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Role Management{% endblock %}
+{% block content %}
+<h2 class="section-title">&#127775; Role Management</h2>
+
+<div class="card">
+    <table class="cyber-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Current Role</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td><span style="color: {% if u.role == 'admin' %}var(--neon-cyan){% else %}#e0e0e0{% endif %};">{{ u.role }}</span></td>
+                <td>
+                    <form method="post" action="{% url 'toggle_role' u.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        {% if u.role == 'user' %}
+                            <button type="submit" class="btn btn-cyan btn-small">Promote to Admin</button>
+                        {% elif u.role == 'admin' %}
+                            <button type="submit" class="btn btn-magenta btn-small">Demote to User</button>
+                        {% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="{% url 'dashboard' %}" class="btn btn-cyan">Back to Dashboard</a>
+</div>
+{% endblock %}

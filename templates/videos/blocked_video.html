@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Blocked{% endblock %}
+{% block content %}
+<div class="card" style="text-align: center; max-width: 500px; margin: 3rem auto;">
+    <h2 class="card-title" style="color: var(--neon-magenta);">Access Blocked</h2>
+    <p style="color: #888;">You cannot view this video because you have blocked each other with the uploader.</p>
+    <a href="{% url 'home' %}" class="btn btn-cyan" style="margin-top: 1rem;">Go Home</a>
+</div>
+{% endblock %}

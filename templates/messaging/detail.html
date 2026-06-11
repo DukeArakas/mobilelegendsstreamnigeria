@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ message.subject }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2 class="card-title">{{ message.subject }}</h2>
+    <p style="color: #888; margin-bottom: 1rem;">
+        From: <strong style="color: var(--neon-cyan);">{{ message.sender.username }}</strong> | 
+        {{ message.created_at|date:"F d, Y H:i" }}
+    </p>
+    <div style="background: var(--bg-dark); border-radius: 8px; padding: 1.5rem; color: #ccc; line-height: 1.6;">
+        {{ message.body|linebreaks }}
+    </div>
+    <div style="margin-top: 1rem;">
+        <a href="{% url 'inbox' %}" class="btn btn-cyan">Back to Inbox</a>
+        <form method="post" action="{% url 'delete_message' message.id %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-magenta">Delete</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}{{ video.title }} - ML Stream{% endblock %}
+{% block content %}
+<div class="video-player">
+    <iframe 
+        src="https://www.youtube.com/embed/{{ video.youtube_id }}?autoplay=1" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+    </iframe>
+</div>
+
+<div style="margin-top: 1.5rem;">
+    <h1 style="color: #fff; font-size: 1.5rem; margin-bottom: 0.5rem;">{{ video.title }}</h1>
+    <p style="color: #888; margin-bottom: 1rem;">
+        By <a href="{% url 'user_profile' video.owner.username %}" style="color: var(--neon-cyan); text-decoration: none;">{{ video.owner.username }}</a>
+        | {{ video.views }} views | {{ video.created_at|timesince }} ago
+        {% if video.is_live %}<span class="live-badge">LIVE</span>{% endif %}
+    </p>
+    <p style="color: #ccc; margin-bottom: 1rem;">{{ video.description|linebreaks }}</p>
+
+    <div class="engage-bar">
+        <button class="engage-btn {% if is_liked %}active{% endif %}" onclick="toggleLike({{ video.id }})" id="like-btn">
+            <span>&#10084;</span> <span id="like-count">{{ video.like_count }}</span>
+        </button>
+        <button class="engage-btn" onclick="copyLink()">
+            <span>&#128279;</span> Share ({{ video.share_count }})
+        </button>
+        {% if can_view_roses %}
+            <span class="rose-badge">&#127801; {{ video.owner.rose_balance }} Roses received</span>
+        {% endif %}
+    </div>
+
+    <div class="gift-section">
+        <h3>Gift Roses to {{ video.owner.username }}</h3>
+        <form method="post" class="gift-form">
+            {% csrf_token %}
+            <input type="number" name="rose_amount" class="cyber-input" min="1" max="{{ request.user.rose_balance }}" placeholder="Amount" required style="width: 100px; margin-bottom: 0;">
+            <button type="submit" name="gift_roses" class="btn btn-magenta">Gift &#127801;</button>
+        </form>
+        <p style="color: #888; font-size: 0.8rem; margin-top: 0.5rem;">Your balance: <span class="rose-badge">&#127801; {{ request.user.rose_balance }}</span></p>
+    </div>
+
+    {% if request.user == video.owner or is_admin %}
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'delete_video' video.id %}" class="btn btn-magenta btn-small">Delete Video</a>
+        </div>
+    {% endif %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <h2 class="section-title">Comments</h2>
+    <form method="post" style="margin-bottom: 1rem;">
+        {% csrf_token %}
+        <textarea name="comment" class="cyber-input" rows="3" placeholder="Write a comment..." required></textarea>
+        <button type="submit" class="btn btn-cyan">Post Comment</button>
+    </form>
+
+    <div class="scroll-card">
+        {% for comment in comments %}
+            <div class="comment-card">
+                <div class="comment-header">
+                    <span class="comment-author">{{ comment.user.username }}</span>
+                    <span class="comment-date">{{ comment.created_at|timesince }} ago</span>
+                </div>
+                <p style="color: #ccc;">{{ comment.comment }}</p>
+            </div>
+        {% empty %}
+            <p style="color: #888;">No comments yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleLike(videoId) {
+    fetch('/video/' + videoId + '/like/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+        }
+    })
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('like-count').textContent = data.likes;
+        document.getElementById('like-btn').classList.toggle('active', data.liked);
+    });
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('Link copied to clipboard!');
+    });
+    // Also count the share
+    fetch('/video/{{ video.id }}/share/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+        }
+    });
+}
+</script>
+{% endblock %}

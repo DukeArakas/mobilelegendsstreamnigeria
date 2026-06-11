@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Login - ML Stream{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 450px; margin: 3rem auto;">
+    <h2 class="card-title" style="text-align: center; font-size: 1.5rem;">Welcome Back</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="cyber-input" required placeholder="Enter username">
+        
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="cyber-input" required placeholder="Enter password">
+        
+        <button type="submit" class="btn btn-cyan" style="width: 100%;">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem; color: #888;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: var(--neon-cyan);">Register</a>
+    </p>
+</div>
+{% endblock %}

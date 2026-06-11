@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.username }} - Profile{% endblock %}
+{% block content %}
+<div class="profile-header">
+    {% if profile_user.profile_picture %}
+        <img src="{{ profile_user.profile_picture.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+    {% else %}
+        <div class="profile-avatar" style="display: flex; align-items: center; justify-content: center; background: var(--bg-panel); font-size: 3rem;">
+            {{ profile_user.username|first|upper }}
+        </div>
+    {% endif %}
+    <div class="profile-info">
+        <h1>{{ profile_user.username }}</h1>
+        <p style="color: #888;">{{ profile_user.bio|default:"No bio yet." }}</p>
+        <p style="color: #666; font-size: 0.85rem;">Joined: {{ profile_user.date_joined|date:"F d, Y" }}</p>
+        {% if not own_profile %}
+            <p style="color: #666; font-size: 0.85rem;">Email: {{ profile_user.email }}</p>
+        {% endif %}
+        <div class="profile-stats">
+            <div class="stat">
+                <div class="stat-value">{{ videos|length }}</div>
+                <div class="stat-label">Videos</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value rose-badge">
+                    <span>&#127801;</span> {{ profile_user.rose_balance }}
+                </div>
+                <div class="stat-label">Roses</div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            {% if own_profile %}
+                <a href="{% url 'profile_edit' %}" class="btn btn-cyan">Edit Profile</a>
+                <a href="{% url 'withdraw' %}" class="btn btn-magenta">Withdraw</a>
+            {% else %}
+                {% if is_blocked_by_me %}
+                    <form method="post" action="{% url 'unblock_user' profile_user.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-green">Unblock</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'block_user' profile_user.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-magenta">Block</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{% url 'gift_roses_profile' profile_user.username %}" class="gift-form">
+                    {% csrf_token %}
+                    <input type="number" name="rose_amount" class="cyber-input" min="1" placeholder="Amount" required style="width: 80px; margin-bottom: 0;">
+                    <button type="submit" class="btn btn-magenta btn-small">Gift &#127801;</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Videos</h2>
+{% if videos %}
+    <div class="grid">
+        {% for video in videos %}
+            <a href="{% url 'video_detail' video.id %}" class="video-card">
+                {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+                {% else %}
+                    <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                        {{ video.title }}
+                    </div>
+                {% endif %}
+                <div class="video-info">
+                    <div class="video-title">{{ video.title }}</div>
+                    <div class="video-meta">
+                        <span>{{ video.views }} views</span>
+                        <span>{{ video.like_count }} &#127801;</span>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card" style="text-align: center; color: #888;">
+        <p>No videos yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

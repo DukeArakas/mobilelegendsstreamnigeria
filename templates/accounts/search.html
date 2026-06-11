@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Search - {{ query }}{% endblock %}
+{% block content %}
+<h2 class="section-title">Search Results for "{{ query }}"</h2>
+
+<h3 style="color: var(--neon-cyan); margin: 1rem 0;">Users</h3>
+{% if users %}
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+        {% for u in users %}
+            <a href="{% url 'user_profile' u.username %}" class="card" style="text-decoration: none; color: inherit;">
+                <h4 style="color: var(--neon-cyan);">{{ u.username }}</h4>
+                <p style="color: #888; font-size: 0.85rem;">{{ u.bio|truncatechars:50|default:"No bio" }}</p>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <p style="color: #888;">No users found.</p>
+{% endif %}
+
+<h3 style="color: var(--neon-cyan); margin: 1rem 0;">Videos</h3>
+{% if videos %}
+    <div class="grid">
+        {% for video in videos %}
+            <a href="{% url 'video_detail' video.id %}" class="video-card">
+                {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+                {% else %}
+                    <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                        {{ video.title }}
+                    </div>
+                {% endif %}
+                <div class="video-info">
+                    <div class="video-title">{{ video.title }}</div>
+                    <div class="video-meta">
+                        <span>{{ video.owner.username }}</span>
+                        <span>{{ video.views }} views</span>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <p style="color: #888;">No videos found.</p>
+{% endif %}
+{% endblock %}

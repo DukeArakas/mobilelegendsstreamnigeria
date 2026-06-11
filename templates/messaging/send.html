@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Send Message{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">Send Message</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label class="form-label">Recipient</label>
+        <select name="receiver" class="cyber-input">
+            <option value="">-- Select User --</option>
+            {% for u in users %}
+                <option value="{{ u.id }}">{{ u.username }} ({{ u.role }})</option>
+            {% endfor %}
+        </select>
+        
+        <label style="display: flex; align-items: center; gap: 0.5rem; color: #ccc; margin-bottom: 1rem;">
+            <input type="checkbox" name="send_to_all" value="1"> Send to All Users
+        </label>
+        
+        <label class="form-label">Subject</label>
+        <input type="text" name="subject" class="cyber-input" required placeholder="Message subject">
+        
+        <label class="form-label">Message</label>
+        <textarea name="body" class="cyber-input" rows="6" required placeholder="Write your message..."></textarea>
+        
+        <button type="submit" class="btn btn-cyan">Send Message</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-magenta">Cancel</a>
+    </form>
+</div>
+{% endblock %}

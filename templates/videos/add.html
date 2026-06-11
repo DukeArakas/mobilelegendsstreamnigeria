@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Post Video{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">Post a Video</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="cyber-input" required placeholder="Video title">
+        
+        <label class="form-label">Description</label>
+        <textarea name="description" class="cyber-input" rows="4" placeholder="Video description"></textarea>
+        
+        <label class="form-label">YouTube URL</label>
+        <input type="url" name="youtube_url" class="cyber-input" required placeholder="https://youtube.com/watch?v=...">
+        
+        <label class="form-label">Category</label>
+        <select name="category" class="cyber-input">
+            <option value="recent">Recent</option>
+            <option value="popular">Popular</option>
+            <option value="most_watched">Most Watched</option>
+            <option value="live">Live Streams</option>
+        </select>
+        
+        <label class="form-label">Thumbnail (optional)</label>
+        <input type="file" name="thumbnail" class="cyber-input" accept="image/*">
+        
+        <label style="display: flex; align-items: center; gap: 0.5rem; color: #ccc; margin-bottom: 1rem;">
+            <input type="checkbox" name="is_live"> Live Stream
+        </label>
+        
+        <button type="submit" class="btn btn-cyan">Post Video</button>
+        <a href="{% url 'home' %}" class="btn btn-magenta">Cancel</a>
+    </form>
+</div>
+{% endblock %}

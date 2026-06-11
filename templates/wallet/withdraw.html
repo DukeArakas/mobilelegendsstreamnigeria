@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Withdraw Roses{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 class="card-title">&#127801; Withdraw Roses</h2>
+    
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+        <p style="color: #888;">Available Balance</p>
+        <div class="rose-badge" style="font-size: 1.5rem; display: inline-flex;">
+            <span>&#127801;</span> {{ request.user.rose_balance }}
+        </div>
+        <p style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">Minimum withdrawal: {{ min_withdrawal }} Roses</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <label class="form-label">Amount (Roses)</label>
+        <input type="number" name="amount" class="cyber-input" min="{{ min_withdrawal }}" max="{{ request.user.rose_balance }}" required placeholder="Enter amount">
+        
+        <label class="form-label">Bank Name</label>
+        <input type="text" name="bank_name" class="cyber-input" required placeholder="Your bank name">
+        
+        <label class="form-label">Account Number</label>
+        <input type="text" name="account_number" class="cyber-input" required placeholder="Your account number">
+        
+        <label class="form-label">Account Name</label>
+        <input type="text" name="account_name" class="cyber-input" required placeholder="Account holder name">
+        
+        <button type="submit" class="btn btn-cyan" style="width: 100%;">Request Withdrawal</button>
+    </form>
+</div>
+{% endblock %}

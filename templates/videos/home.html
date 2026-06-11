@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Home - ML Stream{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h1 style="color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0,240,255,0.3);">ML Stream</h1>
+    <a href="{% url 'add_video' %}" class="btn btn-cyan">+ Post Video</a>
+</div>
+
+{% if live_streams %}
+<h2 class="section-title">&#128308; Live Streams</h2>
+<div class="grid">
+    {% for video in live_streams %}
+        <a href="{% url 'video_detail' video.id %}" class="video-card">
+            {% if video.thumbnail %}
+                <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+            {% else %}
+                <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                    {{ video.title }}
+                </div>
+            {% endif %}
+            <div class="video-info">
+                <div class="video-title">{{ video.title }}</div>
+                <div class="video-meta">
+                    <span class="live-badge">LIVE</span>
+                    <span>{{ video.owner.username }}</span>
+                </div>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if popular %}
+<h2 class="section-title">&#128293; Popular</h2>
+<div class="grid">
+    {% for video in popular %}
+        <a href="{% url 'video_detail' video.id %}" class="video-card">
+            {% if video.thumbnail %}
+                <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+            {% else %}
+                <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                    {{ video.title }}
+                </div>
+            {% endif %}
+            <div class="video-info">
+                <div class="video-title">{{ video.title }}</div>
+                <div class="video-meta">
+                    <span>{{ video.views }} views</span>
+                    <span>{{ video.owner.username }}</span>
+                </div>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if recent %}
+<h2 class="section-title">&#128252; Recent</h2>
+<div class="grid">
+    {% for video in recent %}
+        <a href="{% url 'video_detail' video.id %}" class="video-card">
+            {% if video.thumbnail %}
+                <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+            {% else %}
+                <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                    {{ video.title }}
+                </div>
+            {% endif %}
+            <div class="video-info">
+                <div class="video-title">{{ video.title }}</div>
+                <div class="video-meta">
+                    <span>{{ video.views }} views</span>
+                    <span>{{ video.created_at|timesince }} ago</span>
+                </div>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if most_watched %}
+<h2 class="section-title">&#128064; Most Watched</h2>
+<div class="grid">
+    {% for video in most_watched %}
+        <a href="{% url 'video_detail' video.id %}" class="video-card">
+            {% if video.thumbnail %}
+                <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+            {% else %}
+                <div class="video-thumbnail" style="display: flex; align-items: center; justify-content: center; color: #888;">
+                    {{ video.title }}
+                </div>
+            {% endif %}
+            <div class="video-info">
+                <div class="video-title">{{ video.title }}</div>
+                <div class="video-meta">
+                    <span>{{ video.views }} views</span>
+                    <span>{{ video.owner.username }}</span>
+                </div>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not live_streams and not popular and not recent and not most_watched %}
+    <div class="card" style="text-align: center; color: #888; padding: 3rem;">
+        <h3>No videos yet</h3>
+        <p>Be the first to post a video!</p>
+        <a href="{% url 'add_video' %}" class="btn btn-cyan" style="margin-top: 1rem;">Post Video</a>
+    </div>
+{% endif %}
+{% endblock %}

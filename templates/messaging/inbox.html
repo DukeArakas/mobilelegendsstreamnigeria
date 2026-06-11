@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<h2 class="section-title">&#128236; Inbox</h2>
+
+{% if messages %}
+    <form method="post" action="{% url 'bulk_delete' %}">
+        {% csrf_token %}
+        <div style="margin-bottom: 1rem;">
+            <button type="submit" class="btn btn-magenta btn-small">Delete Selected</button>
+        </div>
+        {% for msg in messages %}
+            <div class="msg-item {% if not msg.is_read %}unread{% endif %}">
+                <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
+                    <input type="checkbox" name="msg_ids" value="{{ msg.id }}">
+                    <a href="{% url 'message_detail' msg.id %}" style="text-decoration: none; color: inherit; flex: 1;">
+                        <div>
+                            <strong style="color: var(--neon-cyan);">{{ msg.subject }}</strong>
+                            {% if not msg.is_read %}<span style="color: var(--neon-cyan); font-size: 0.7rem;">&#11044; NEW</span>{% endif %}
+                        </div>
+                        <div style="color: #888; font-size: 0.85rem;">
+                            From: {{ msg.sender.username }} | {{ msg.created_at|timesince }} ago
+                        </div>
+                    </a>
+                </div>
+                <form method="post" action="{% url 'delete_message' msg.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-magenta btn-small">&#128465;</button>
+                </form>
+            </div>
+        {% endfor %}
+    </form>
+{% else %}
+    <div class="card" style="text-align: center; color: #888;">
+        <p>No messages yet.</p>
+    </div>
+{% endif %}
+{% endblock %}
